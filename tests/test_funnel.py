@@ -21,9 +21,9 @@ class ConfigTests(unittest.TestCase):
         cfg = config.load()
         by = cfg["CARD_BY_ID"]
         self.assertEqual(len(cfg["CARDS"]), 24)
-        self.assertEqual((by["A1"]["cost"], by["A1"]["risk"], by["A1"]["gain"]), (35, 8, 0.9))
+        self.assertEqual((by["A1"]["cost"], by["A1"]["risk"], by["A1"]["gain"]), (35, 8, 0.09))
         self.assertEqual((by["B4"]["cost"], by["B4"]["risk"]), (35, 10))
-        self.assertEqual((by["C3"]["cost"], by["C3"]["gain"]), (25, 1.0))
+        self.assertEqual((by["C3"]["cost"], by["C3"]["gain"]), (25, 0.1))
         self.assertEqual(by["D4"]["uod_delta"], -20)
         self.assertEqual(by["P1"]["uod_delta"], -12)
 
@@ -103,7 +103,7 @@ class FunnelTests(unittest.TestCase):
         state["bespoke_arr"] = 5.0
         state["uod"] = 10.0
         state["penalty"] = 3.0
-        self.assertAlmostEqual(engine.score(cfg, state)["nev"], 25 * 4.1 + 5 * 2.0 - 2.5 - 3.0)
+        self.assertAlmostEqual(engine.score(cfg, state)["nev"], 25 * 4.1 + 5 * 1.0 - 10.0 * 1.5 - 3.0)
 
 
 class HeadlessTests(unittest.TestCase):

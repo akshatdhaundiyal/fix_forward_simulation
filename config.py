@@ -46,7 +46,7 @@ UOD_CHURN_PER_POINT = 0.002   # build default: churn x (1 + 0.002 x UOD)
 
 # --- capacity and quality -------------------------------------------------
 CAPACITY_BU_PER_WEEK = 8.0
-BESPOKE_CAPACITY_TAX = 0.8
+BESPOKE_CAPACITY_TAX = 1.6
 QUALITY_MODES = {
     "low": dict(keep=1.00, debt_mult=1.6),
     "medium": dict(keep=0.90, debt_mult=1.0),
@@ -63,7 +63,7 @@ def _card(id, unlock_q, name, cost, seg, stage, pitch, gain, risk, trust=None, *
     return c
 
 CARDS = [
-    _card("A1", 1, "AI Copilot", 35, "M", "paid", 6.0, 0.9, 8),
+    _card("A1", 1, "AI Copilot", 35, "M", "paid", 6.0, 0.09, 8),
     _card("A2", 1, "Self-serve onboarding revamp", 20, "S", "activation", 2.0, 1.6, 3, {"S": 5}),
     _card("A3", 1, "Bulk import & integrations", 25, "M", "activation", 2.5, 1.9, 5),
     _card("A4", 1, "Enterprise SSO & audit logs", 30, "W", "paid", 3.0, 2.1, 6, {"W": 5}),
@@ -73,13 +73,13 @@ CARDS = [
           {"W": 10}, bespoke=True, signed=5.0, slots=5),
     _card("B2", 2, "Enterprise data isolation", 30, "W", "retention", 2.0, 1.2, 5),
     _card("B3", 2, "Mid-market reporting suite", 25, "M", "retention", 3.0, 2.4, 5),
-    _card("B4", 2, "Partner marketplace API", 35, "M", "leads", 5.0, 1.5, 10),
+    _card("B4", 2, "Partner marketplace API", 35, "M", "leads", 5.0, 0.15, 10),
     _card("B5", 2, "SMB referral loops", 15, "S", "leads", 1.5, 1.05, 3),
     _card("B6", 2, "Workflow automation", 25, "S", "retention", 3.0, 1.65, 6),
     _card("C1", 3, "Bespoke integration, Whale Beta", 25, "W", "contract", 4.0, 4.0, 8,
           {"W": 5}, bespoke=True, signed=4.0),
     _card("C2", 3, "Advanced analytics add-on", 30, "W", "arr_per_account", 4.0, 3.0, 6),
-    _card("C3", 3, "AI meeting summaries", 25, "M", "paid", 4.0, 1.0, 7),
+    _card("C3", 3, "AI meeting summaries", 25, "M", "paid", 4.0, 0.1, 7),
     _card("C4", 3, "Annual-plan pricing", 15, "S", "retention", 2.0, 1.7, 2),
     _card("C5", 3, "Localization pack", 25, "M", "leads", 3.0, 1.95, 5),
     _card("D1", 4, "Enterprise expansion pack", 30, "W", "arr_per_account", 4.0, 2.8, 7),
@@ -306,8 +306,8 @@ SCRIPT_CARDS = {
 # --- scoring --------------------------------------------------------------
 TRUST_MULTIPLE_BASE = 2.0
 TRUST_MULTIPLE_SLOPE = 0.03
-BESPOKE_VALUE_MULT = 2.0
-UOD_VALUATION_COST = 0.25   # Cr per UOD point at the end
+BESPOKE_VALUE_MULT = 1.0
+UOD_VALUATION_COST = 1.5    # Cr per UOD point at the end
 
 # --- telemetry (display only) ---------------------------------------------
 ERROR_RATE_BASE = 0.005
