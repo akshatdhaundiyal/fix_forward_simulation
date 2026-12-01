@@ -54,7 +54,30 @@ Use the same admin and stakeholder passwords as the dead server, or the screens 
 python replicate.py --primary <primary address>:8000 --admin-password <admin password> --state-dir state
 ```
 
-If it prints `STOPPED: ... differ`, the primary was restarted from a snapshot or began a new game. Start the copy again in a fresh `--state-dir`. Taking over the primary's network address depends on the router, which the organiser sets up after the Wi-Fi test: give the primary a fixed address, or reserve it for the spare's hardware address, and write the step on the runbook card.
+If it prints `STOPPED: ... differ`, the primary was restarted from a snapshot or began a new game. Start the copy again in a fresh `--state-dir`. Taking over the primary's address is covered next.
+
+### Taking over the address
+
+Teams type one address, so the spare must answer on the primary's. Pick one setup at the venue router, once, before the event.
+
+**Setup A: a fixed address that either laptop can claim (works with any router).**
+
+1. In the router's admin page, find the DHCP range (for example 192.168.0.100 to 192.168.0.199). Choose an address outside it, for example `192.168.0.10`. This is the server address. Write it on the runbook card and on the sheet teams are given.
+2. On the primary, set its Wi-Fi or Ethernet adapter to that fixed address. The subnet mask and gateway are the router's own (usually `255.255.255.0` and `192.168.0.1`). On Windows: `netsh interface ip set address name="Wi-Fi" static 192.168.0.10 255.255.255.0 192.168.0.1`. Use the adapter's real name from `netsh interface show interface`.
+3. Leave the spare on automatic addressing, so the two laptops never claim the same address at once. Run `replicate.py --primary 192.168.0.10:8000 ...` on it as above.
+4. Allow Python through the Windows firewall on both laptops (private network) the first time the server starts, or teams cannot connect.
+
+**Takeover, when the primary is dead or unreachable:**
+
+1. Switch the primary off, or turn off its Wi-Fi, so the address is free. Two laptops on one address breaks both.
+2. On the spare, stop `replicate.py`, then set its adapter to the same fixed address: `netsh interface ip set address name="Wi-Fi" static 192.168.0.10 255.255.255.0 192.168.0.1`.
+3. Start the server there with the recovery command from the table (same state directory, same passwords). It comes back paused.
+4. Open `http://192.168.0.10:8000/` on the spare and check the admin screen shows the right day and team count, then resume.
+5. Consoles reload on their own. Teams keep their codes.
+
+**Setup B: a router that can reserve addresses by hardware address.** Reserve `192.168.0.10` for the primary's hardware address. For a takeover, change the reservation to the spare's hardware address and restart the spare's adapter (or `ipconfig /renew`). It needs no `netsh` change on the laptops, but it needs the router's admin page open and reachable during the incident, so keep the login on the runbook card. Use setup A when unsure.
+
+**Rehearse it.** Run the whole takeover once before the event (kill the primary mid-game, follow the steps, time them) and write down the time taken. The recovery bar is 5 minutes. Undo the fixed address afterwards: `netsh interface ip set address name="Wi-Fi" dhcp`.
 
 **Prove it.** Both scripts start real server processes and exit non-zero on any failure:
 
