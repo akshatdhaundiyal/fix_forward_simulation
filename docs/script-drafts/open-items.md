@@ -49,7 +49,7 @@ Used only if the server is down for more than 10 minutes. One page per team, no 
 4. **Question.** "Pick the most likely cause: external load, organic growth, your own release, vendor." Then "What would you do first?" with three choices: patch, targeted fix, rollback.
 5. **Answer box** the MC reads out last. The correct answer for incident 1 depends on the variant: A is a bulk job from one whale, B is organic traffic growth in Self-Serve, C is vendor degradation on annual-plan renewals. All three are fixed by a targeted fix.
 
-If you want, I can generate the three data tables from the engine so the packet shows what the real console would show.
+The three data tables are generated from the engine in `incident-packet-tables.md` (script: `make_packet_tables.py`). They show a team that has not acted, so they match what its console would show: variant A raises Whale churn and p99 latency, variant B raises Self-serve churn and p99, variant C raises churn on annual plans only with p99 flat. Rerun the script after any change to the frozen numbers before printing.
 
 ## 5. Briefing note on the changed numbers
 
