@@ -263,7 +263,7 @@ Week 27 runs normally after checkpoint 2, so teams see one ordinary week before 
 
 ## 8. Scoring
 
-NEV = (non-bespoke ARR × trust multiple) + (bespoke ARR × 2.0) − (₹0.25 Cr × final UOD) − penalties
+NEV = (non-bespoke ARR × trust multiple) + (bespoke ARR × 1.0) − (₹1.5 Cr × final UOD) − penalties
 
 Trust multiple = 2.0 + 0.03 × average trust across segments
 

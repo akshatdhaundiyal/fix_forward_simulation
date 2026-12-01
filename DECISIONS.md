@@ -166,6 +166,7 @@ Append one row per decision made during the build that the spec did not make.
 | 2026-11-25 | Router pull is a runbook check, not code | A dropped network has no server-side effect. The console already shows a connection banner | none | Not applicable |
 | 2026-11-25 | `GET /api/debrief` is a public route that refuses (403) until the final reveal. The server picks the three teams (week-26 ARR leader, valuation winner, biggest fall from peak ARR to final ARR) and sends only their series. The leader and the fall use weekly ARR from history, which excludes the bespoke contract ARR because history does not record it | Spec 14 needs the curves after the reveal, and picking on the server keeps every other team's hidden series off the wire. One team can fill several roles and appears once. After a start from a snapshot the series are empty before the baseline day and the screen says so | none | Open: organiser to confirm "biggest collapse" means peak-to-final ARR drop |
 | 2026-11-25 | The projector debrief is driven by the number keys 1 to 4 (ranking, hidden debt, error rate with the CTO light, hidden gains), shown only after the reveal, and its charts do not animate | The MC is at the projector laptop and a key press must give an instant picture | none | Not applicable |
+| 2026-11-30 | Balance numbers fixed for the freeze: the debt cost in NEV is 1.5 Cr per UOD point (was 0.25), the NEV multiple on bespoke ARR is 1.0 (was 2.0), the capacity lost per bespoke contract is 1.6 BU a week (was 0.8), and the hidden gains of the three trap cards A1, B4 and C3 are 0.09, 0.15 and 0.10 Cr (were 0.9, 1.5 and 1.0). Lifts were re-solved. The NEV line in the spec is updated to match | The scripted league now passes all four section 13 criteria. Cheaper reports and the old numbers let a no-reports, late-sprint or whale-chasing bot win. A progressive debt cost was tried and rejected: it lets the late-sprinter off and wins it the league. Sweep scripts: `sweep.py`, `sweep_traps.py`, `sweep_whales.py` | `UOD_VALUATION_COST` 0.25 → 1.5, `BESPOKE_VALUE_MULT` 2.0 → 1.0, `BESPOKE_CAPACITY_TAX` 0.8 → 1.6, A1/B4/C3 gain 0.9/1.5/1.0 → 0.09/0.15/0.10 | Yes, table below. Tested on bots only; the margin to the 5% line is 7.4% (whale-chaser at 92.6% of the winner). Briefing materials that quote the NEV formula need updating |
 
 League before and after the utility change (mean NEV over 3 copies per strategy):
 
@@ -181,3 +182,18 @@ League before and after the utility change (mean NEV over 3 copies per strategy)
 | do-nothing | 43.9 | 43.9 |
 
 Criteria after: corner-cutter leads ARR at week 26 and loses by week 52 now **passes** (it led 27.94 against 27.92). Measured-risk still does not win; no-reports does (148.3 against 129.7), because measured-risk now skips low-utility cards and builds less. Fixed plan finishes in the bottom half (pass). No single-tactic strategy within 5% of the winner still fails, as a consequence of the first. Nothing was tuned to produce this. It shifts the open balance question from "late sprinter wins" to "reports are not worth their cost", which the sweep in the balance-resolution plan should address.
+
+League before and after the freeze numbers (mean NEV over 3 copies per strategy):
+
+| Strategy | Before | After |
+| :--- | ---: | ---: |
+| measured-risk | 129.7 | 129.7 |
+| whale-chaser | 141.3 | 120.2 |
+| no-reports | 148.3 | 119.8 |
+| maximum-caution | 118.7 | 118.7 |
+| late-sprinter | 145.4 | 107.6 |
+| do-nothing | 43.9 | 43.9 |
+| corner-cutter | 111.9 | 4.2 |
+| fixed-plan | 43.9 | 4.1 |
+
+Criteria after: all four pass. Measured-risk wins, the corner-cutter leads ARR at week 26 (27.94) and loses by week 52, the fixed plan is last of 8, and the closest single-tactic strategy is whale-chaser at 92.6% of the winner. Before: measured-risk and the single-tactic criterion failed.

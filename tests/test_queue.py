@@ -76,14 +76,14 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(self.state["bespoke_n"], 1)
         self.assertEqual(self.state["bespoke_arr"], 5.0)
         view = engine.team_view(self.cfg, self.state, series_days=1)
-        self.assertAlmostEqual(view["tiles"]["capacity_bu_week"], 7.2)
+        self.assertAlmostEqual(view["tiles"]["capacity_bu_week"], 8.0 - 1.6)
         self.assertAlmostEqual(self.state["seg"]["W"]["trust"], 70.0)
 
     def test_report_shows_utility_for_unlocked_cards_only(self):
         engine.apply(self.cfg, self.state, dict(type="queue_add", report="M"))
         helpers.run_days(self.cfg, self.state, 5)
         rep = self.state["reports"][0]
-        self.assertEqual(rep["utility"]["A1"], 15)
+        self.assertEqual(rep["utility"]["A1"], round(100 * 0.09 / 6.0))
         self.assertEqual(rep["utility"]["A3"], round(100 * 1.9 / 2.5))
         self.assertNotIn("B3", rep["utility"])
         self.assertTrue(rep["alerts"])

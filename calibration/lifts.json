@@ -1,17 +1,17 @@
 {
  "cards": [
   {
-   "achieved": 0.9,
+   "achieved": 0.09,
    "cost": 35,
-   "gain_per_bu": 0.0257,
+   "gain_per_bu": 0.0026,
    "id": "A1",
-   "lift": 0.495107,
+   "lift": 0.123205,
    "max_gain": 6.3556,
    "name": "AI Copilot",
    "ship_day": 34,
    "stage": "paid",
    "status": "solved",
-   "target": 0.9,
+   "target": 0.09,
    "unlock_q": 1,
    "worth_building": null
   },
@@ -121,17 +121,17 @@
    "worth_building": null
   },
   {
-   "achieved": 1.5,
+   "achieved": 0.15,
    "cost": 35,
-   "gain_per_bu": 0.0429,
+   "gain_per_bu": 0.0043,
    "id": "B4",
-   "lift": 1.022882,
+   "lift": 0.195269,
    "max_gain": 4.7251,
    "name": "Partner marketplace API",
    "ship_day": 125,
    "stage": "leads",
    "status": "solved",
-   "target": 1.5,
+   "target": 0.15,
    "unlock_q": 2,
    "worth_building": null
   },
@@ -181,17 +181,17 @@
    "worth_building": null
   },
   {
-   "achieved": 1.0,
+   "achieved": 0.1,
    "cost": 25,
-   "gain_per_bu": 0.04,
+   "gain_per_bu": 0.004,
    "id": "C3",
-   "lift": 0.96243,
+   "lift": 0.161277,
    "max_gain": 3.289,
    "name": "AI meeting summaries",
    "ship_day": 206,
    "stage": "paid",
    "status": "solved",
-   "target": 1.0,
+   "target": 0.1,
    "unlock_q": 3,
    "worth_building": null
   },
@@ -326,7 +326,7 @@
   "tolerance": 0.002
  },
  "lifts": {
-  "A1": 0.495107,
+  "A1": 0.123205,
   "A2": 0.60281,
   "A3": 0.895211,
   "A4": 1.893533,
@@ -334,11 +334,11 @@
   "A6": 0.166683,
   "B2": 0.95,
   "B3": 0.95,
-  "B4": 1.022882,
+  "B4": 0.195269,
   "B5": 0.599009,
   "B6": 0.839344,
   "C2": 0.307147,
-  "C3": 0.96243,
+  "C3": 0.161277,
   "C4": 0.95,
   "C5": 1.77977,
   "D1": 0.283516,
