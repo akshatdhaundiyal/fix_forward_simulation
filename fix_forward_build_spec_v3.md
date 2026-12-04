@@ -283,7 +283,7 @@ Three people play fixed roles for the whole event: the VP Sales, Whale Alpha's a
 * One actor per role for every team, except the decline conversation.
 * **Bookings** are made on the console (4.5).
 * **CTO traffic light** is live on the CTO's screen. No printing.
-* **Decline conversation:** teams that do not apply for B1 decline in person during checkpoint 1. Three actors, 90 seconds each, three-item checklist entered on the stakeholder screen: 3 ticks Whale trust +5, 2 ticks 0, fewer or no-show −5.
+* **Decline conversation:** teams that do not apply for B1 decline in person during checkpoint 2. Three actors, 90 seconds each, three-item checklist entered on the stakeholder screen: 3 ticks Whale trust +5, 2 ticks 0, fewer or no-show −5.
 * **Staff:** MC, server operator, two floor runners, three stakeholders.
 * **Cut-back rule:** after the dress rehearsal, drop the scored decline conversation and keep stakeholders as information only if the decline scores change the order of the top three, or any stakeholder queue cannot be cleared within its quarter.
 
