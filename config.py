@@ -233,7 +233,8 @@ def booking_quarter(cfg, day):
 # (None where the CTO's traffic-light line stands in), what they say only if
 # asked, lines that depend on the team (Whale lead: `when` names a fact on the
 # board and `is_true` the value that triggers it), and the CTO's lines per band.
-# The CTO band lines and the Q4 audit line are FIRST DRAFTS for the organiser.
+# The CTO band lines and the Q4 audit line were accepted as written by the organiser on 4 December 2026.
+# Alternates are in docs/script-drafts/cto-lines.md.
 SCRIPT_CARDS = {
     1: {
         "vp_sales": dict(
