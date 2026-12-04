@@ -30,7 +30,7 @@ The alert shows the symptom only, never the cause (spec 6.3). Current text is sh
 | Incident | Current | Draft |
 | :--- | :--- | :--- |
 | 1 (week 6) | "Retention is falling." | "Retention has started falling. Open the funnel explorer and find where." |
-| 2 (ship in weeks 15 to 24) | "Activation has dropped sharply." | "Activation dropped sharply after your last release. Find which users it hit." |
+| 2 (ship in weeks 15 to 24) | "Activation has dropped sharply." | "Activation dropped sharply. Find which users it hit." |
 | 3 (week 33) | "Paid conversion has fallen." | "Paid conversion has fallen. Check who is not paying, and when it began." |
 | Week 39, whale | "A whale account (about 3 Cr ARR) is at risk of leaving in Q3." | "A whale account, about 3 Cr of ARR, is talking about leaving. Ask its account lead what would change their mind." |
 | Week 39, mid-market | "Mid-market accounts are evaluating a competitor over reporting." | "Mid-market accounts are looking at a competitor, and reporting comes up in every conversation." |

@@ -155,7 +155,7 @@ ALL_SEGS = ["W", "M", "S"]
 INCIDENTS = {
     1: dict(
         trigger=dict(type="week_start", week=6), stage="retention", mult=2.0,
-        causes=CAUSES_STANDARD, symptom="Retention is falling.",
+        causes=CAUSES_STANDARD, symptom="Retention has started falling. Open the funnel explorer and find where.",
         variants={
             "A": dict(segs=["W"], slice={}, cause="external_load", slows=True),
             "B": dict(segs=["S"], slice={}, cause="organic_growth", slows=True),
@@ -164,7 +164,7 @@ INCIDENTS = {
     2: dict(
         trigger=dict(type="ship_in_window", first_week=15, last_week=24),
         stage="activation", mult=0.6, causes=CAUSES_STANDARD,
-        symptom="Activation has dropped sharply.",
+        symptom="Activation dropped sharply. Find which users it hit.",
         variants={
             "A": dict(segs="release", slice={"platform": "mobile"}, cause="own_release", slows=False),
             "B": dict(segs="release", slice={"cohort": "new"}, cause="own_release", slows=False),
@@ -172,7 +172,7 @@ INCIDENTS = {
         }),
     3: dict(
         trigger=dict(type="week_start", week=33), stage="paid", mult=0.5,
-        causes=CAUSES_INCIDENT_3, symptom="Paid conversion has fallen.",
+        causes=CAUSES_INCIDENT_3, symptom="Paid conversion has fallen. Check who is not paying, and when it began.",
         variants={
             "A": dict(segs=ALL_SEGS, slice={"plan": "annual"}, cause="vendor", slows=False),
             "B": dict(segs="release", slice={}, cause="own_release", slows=False),
@@ -194,9 +194,9 @@ PEAK_SAFE_TRUST = {"W": 5.0, "M": 5.0, "S": 5.0}
 # --- churn alerts (end of week 39) ----------------------------------------
 ALERTS = {
     "alpha": dict(week=39, seg="W", needs_card="B2", arr_loss=3.0, trust=-10.0,
-                  text="A whale account (about 3 Cr ARR) is at risk of leaving in Q3."),
+                  text="A whale account, about 3 Cr of ARR, is talking about leaving. Ask its account lead what would change their mind."),
     "competitor": dict(week=39, seg="M", needs_card="B3", arr_loss=0.0, trust=-15.0,
-                       text="Mid-market accounts are evaluating a competitor over reporting."),
+                       text="Mid-market accounts are looking at a competitor, and reporting comes up in every conversation."),
 }
 
 # --- live stakeholders (spec section 9) -----------------------------------
